@@ -1,8 +1,8 @@
 {
   "name": "chirak-mcp",
-  "version": "1.2.1",
+  "version": "2.2.0",
   "mcpName": "io.github.ufhouck/chirak-mcp",
-  "description": "Model Context Protocol (MCP) Server for Chirak Sales & Inventory Assistant",
+  "description": "Model Context Protocol (MCP) Server for Chirak v2.2 Sales, Inventory, Variants, Credit Ledger, Expenses, Purchase Orders & Online Storefront 2.0",
   "main": "dist/index.js",
   "bin": {
     "chirak-mcp": "dist/index.js"
@@ -11,7 +11,8 @@
     "dist",
     "README.md",
     "smithery.yaml",
-    "manifest.json"
+    "manifest.json",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc && chmod +x dist/index.js",
@@ -31,8 +32,14 @@
     "model-context-protocol",
     "inventory",
     "sales",
+    "storefront",
+    "invoicing",
+    "shipments",
+    "pos",
     "claude-desktop",
+    "claude-code",
     "cursor",
+    "windsurf",
     "retail",
     "erp"
   ],

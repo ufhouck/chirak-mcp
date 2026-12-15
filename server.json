@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ufhouck/chirak-mcp",
-  "description": "Model Context Protocol (MCP) Server for Chirak Sales & Inventory Assistant",
+  "description": "MCP Server for Chirak v2.2 Sales, Inventory, Variants, Credit Ledger, Expenses, Purchase Orders & Online Storefront 2.0",
   "repository": {
     "url": "https://github.com/ufhouck/chirak-mcp",
     "source": "github"
   },
-  "version": "1.2.1",
+  "version": "2.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "chirak-mcp",
-      "version": "1.2.1",
+      "version": "2.2.0",
       "transport": {
         "type": "stdio"
       },

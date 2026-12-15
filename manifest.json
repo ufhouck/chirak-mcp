@@ -1,10 +1,10 @@
 {
   "manifest_version": "0.4",
   "name": "chirak-mcp",
-  "display_name": "Chirak Sales & Inventory Assistant",
-  "version": "1.2.1",
-  "description": "Model Context Protocol (MCP) server for Chirak Sales, Inventory, and Order Management platform.",
-  "long_description": "Connect AI assistants and autonomous agents to Chirak. Query real-time inventory levels, record sales transactions, manage products and customers, and access revenue analytics via standard Model Context Protocol over STDIO.",
+  "display_name": "Chirak Sales, Inventory & Storefront Assistant",
+  "version": "2.2.0",
+  "description": "Model Context Protocol (MCP) server for Chirak v2.2 Sales, Inventory, Variants, Credit Ledger, Expenses, Purchase Orders, and Storefront 2.0.",
+  "long_description": "Connect AI assistants and autonomous agents to Chirak v2.2 with 73 structured MCP tools. Manage real-time inventory, variants, internal EAN-13 barcodes, physical stock counts, multi-channel sales, live digital receipts, customer credit ledgers, operating expenses, supplier purchase orders, 30-day stockout velocity & dead-stock forecasts, 8 types of billing documents, shipments, and Online Storefront 2.0.",
   "author": {
     "name": "Ufuk AYDIN",
     "email": "ufuk@ufukaydin.com",
@@ -57,92 +57,95 @@
     }
   },
   "tools": [
-    {
-      "name": "get_chirak_help",
-      "description": "Returns a complete operational guide to Chirak store capabilities, operational cheat-sheet, active store context, and example AI prompt patterns."
-    },
-    {
-      "name": "help",
-      "description": "Quick operational guide and cheat-sheet for Chirak store capabilities, active metrics, and recommended prompts."
-    },
-    {
-      "name": "get_inventory",
-      "description": "Fetch current inventory products from Chirak, with options to filter by category or find critical low stock items."
-    },
-    {
-      "name": "search_product",
-      "description": "Search for products in Chirak by name, SKU code, or barcode."
-    },
-    {
-      "name": "add_product",
-      "description": "Add a new product to Chirak inventory with pricing, SKU, barcode, initial stock, and category."
-    },
-    {
-      "name": "update_product",
-      "description": "Update details of an existing product in Chirak, such as selling price, cost, physical stock quantity, name, category, SKU, or barcode."
-    },
-    {
-      "name": "adjust_stock",
-      "description": "Adjust physical stock quantity for a product (+/- change) with an audit reason (e.g. 'purchase', 'damage', 'adjustment', 'return')."
-    },
-    {
-      "name": "delete_product",
-      "description": "Permanently delete or remove a product from the Chirak inventory catalog."
-    },
-    {
-      "name": "record_sale",
-      "description": "Record a sale order and automatically deduct the corresponding product stocks in Chirak."
-    },
-    {
-      "name": "cancel_sale",
-      "description": "Cancel a sale order and automatically restore the ordered item quantities back into physical store inventory."
-    },
-    {
-      "name": "get_sales_report",
-      "description": "Retrieve a summary report of revenue, total sales orders, units sold, and low-stock alerts."
-    },
-    {
-      "name": "list_customers",
-      "description": "Retrieve customer contact directory and their lifetime spending metrics from Chirak."
-    },
-    {
-      "name": "add_customer",
-      "description": "Add a new customer to the Chirak store contacts directory."
-    },
-    {
-      "name": "update_customer",
-      "description": "Update contact details, delivery address, or notes of an existing customer in Chirak."
-    },
-    {
-      "name": "delete_customer",
-      "description": "Delete a customer from the Chirak store directory."
-    },
-    {
-      "name": "list_documents",
-      "description": "Retrieve invoices, receipts, return invoices, and quote documents with optional filtering by type or status."
-    },
-    {
-      "name": "get_document",
-      "description": "Fetch full details of an invoice or receipt including itemized rows, customer name, tax/VAT breakdown, and total amounts."
-    },
-    {
-      "name": "create_document",
-      "description": "Create and issue a formal invoice, sales receipt, or quote in Chirak with itemized products, customer details, tax rates, and currency."
-    },
-    {
-      "name": "delete_document",
-      "description": "Permanently delete an invoice or receipt document from Chirak store."
-    },
-    {
-      "name": "export_document_text",
-      "description": "Render a clean, formatted ASCII text/thermal receipt layout of an invoice or receipt ready for display, printing, or sending as text."
-    }
+    { "name": "get_chirak_help", "description": "Returns complete Chirak v2.2 operational guide, live store metrics, and recommended AI workflows." },
+    { "name": "help", "description": "Quick operational cheat-sheet for Chirak v2.2 store capabilities and live metrics." },
+    { "name": "get_inventory", "description": "Fetch inventory products with category, low-stock, active/archived filters, and pagination up to 500 items." },
+    { "name": "search_product", "description": "Search products by name, description, SKU, barcode, category, or warehouse location." },
+    { "name": "get_product", "description": "Fetch full details of a single product by UUID, barcode, or SKU." },
+    { "name": "add_product", "description": "Add a new product with pricing, cost, stock, SKU, barcode, location, and optional product photo." },
+    { "name": "bulk_upsert_products", "description": "Batch add or update up to 100 products at once by id, SKU, or barcode." },
+    { "name": "update_product", "description": "Update product pricing, stock, name, description, SKU, barcode, unit, location, currency, or archive state." },
+    { "name": "adjust_stock", "description": "Atomically adjust physical stock (+/-) and record a canonical StockMovement entry." },
+    { "name": "upload_product_image", "description": "Upload or replace a product photo from a local filePath, remote URL, or base64 preserving aspect ratio." },
+    { "name": "delete_product_image", "description": "Delete a product photo from Firebase Storage and clear image fields across devices." },
+    { "name": "delete_product", "description": "Permanently delete a product and its associated Storage photo." },
+    { "name": "list_stock_movements", "description": "Retrieve stock movement audit history filtered by productId or movement type." },
+    { "name": "list_stock_counts", "description": "List physical inventory audit / stock count sessions." },
+    { "name": "get_stock_count", "description": "Fetch item-by-item expected vs counted discrepancies for a stock count session." },
+    { "name": "create_stock_count", "description": "Start a physical stock count session or apply discrepancies immediately." },
+    { "name": "update_stock_count", "description": "Update counted quantities or complete a stock count session to adjust live inventory." },
+    { "name": "delete_stock_count", "description": "Delete a stock count audit session." },
+    { "name": "list_sales", "description": "List sales orders filtered by channel, payment/fulfillment/document status, customer, date range, or search." },
+    { "name": "get_sale", "description": "Retrieve full itemized details of a sale order by UUID or saleNumber." },
+    { "name": "record_sale", "description": "Record a sale order with unit price overrides, discounts, manual totals, and atomic stock deduction." },
+    { "name": "update_sale", "description": "Update order statuses, discounts, totals, items, customer details, or notes." },
+    { "name": "cancel_sale", "description": "Cancel a sale order and automatically restore deducted stock quantities." },
+    { "name": "delete_sale", "description": "Delete a sale order record with optional stock restoration." },
+    { "name": "list_customers", "description": "List customers with dynamically computed lifetime spending and order counts." },
+    { "name": "get_customer", "description": "Retrieve a single customer profile and lifetime spend metrics." },
+    { "name": "add_customer", "description": "Create a new customer contact profile." },
+    { "name": "update_customer", "description": "Update customer contact details, address, social handle, or VIP notes." },
+    { "name": "delete_customer", "description": "Delete a customer profile from the directory." },
+    { "name": "list_shipments", "description": "List shipment tracking records filtered by status, carrier, or linked order." },
+    { "name": "get_shipment", "description": "Retrieve shipment details by UUID, trackingNumber, or saleNumber." },
+    { "name": "create_shipment", "description": "Create a shipment tracking entry and sync the linked order fulfillmentStatus." },
+    { "name": "update_shipment", "description": "Update shipment status, carrier, tracking code, or delivery date." },
+    { "name": "delete_shipment", "description": "Delete a shipment tracking record." },
+    { "name": "get_carriers", "description": "Retrieve default and custom shipping carriers configured for the store." },
+    { "name": "update_carriers", "description": "Update the store's custom shipping carriers list." },
+    { "name": "list_documents", "description": "List billing documents across all 8 types (receipt, invoice, tax/commercial/e-invoice, proforma, credit note)." },
+    { "name": "get_document", "description": "Fetch full itemized details and VAT breakdown of a billing document." },
+    { "name": "create_document", "description": "Create and issue a billing document and auto-complete the linked order's documentStatus." },
+    { "name": "update_document", "description": "Update an existing billing document's status, items, tax rate, or notes." },
+    { "name": "delete_document", "description": "Delete a billing document record." },
+    { "name": "export_document_text", "description": "Render formatted ASCII thermal receipt / invoice ticket text." },
+    { "name": "get_sales_report", "description": "Retrieve revenue, VAT/tax, net revenue, COGS cost, net profit, top products, channel breakdown, and stock alerts." },
+    { "name": "get_business_profile", "description": "Read business profile, active currency, tax ID/office, bank IBAN/SWIFT, and invoice footer." },
+    { "name": "update_business_profile", "description": "Update business profile, active currency, tax details, or bank info." },
+    { "name": "upload_business_logo", "description": "Upload or replace the store's business logo from local filePath, URL, or base64." },
+    { "name": "delete_business_logo", "description": "Delete the store's business logo." },
+    { "name": "get_storefront", "description": "Retrieve Storefront 2.0 config, live URL, unpublished diff status, visitor stats, and lead counts." },
+    { "name": "update_storefront", "description": "Configure Storefront 2.0 settings, theme/palette, contact, catalog product selections, and priceMode overrides." },
+    { "name": "publish_storefront", "description": "Publish Storefront 2.0 live with WebP image optimization and cost-shield protection." },
+    { "name": "toggle_storefront_status", "description": "Switch live storefront between active, maintenance, and paused." },
+    { "name": "change_storefront_slug", "description": "Change public storefront URL slug with 90-day 301 redirect protection." },
+    { "name": "rollback_storefront", "description": "Revert live storefront to a previously published version." },
+    { "name": "list_storefront_leads", "description": "List incoming Storefront single-product and multi-item cart inquiries." },
+    { "name": "update_storefront_lead", "description": "Update status of a Storefront inquiry/cart lead." },
+    { "name": "convert_storefront_lead_to_sale", "description": "Convert a single or multi-item Storefront cart inquiry into a Sale in one atomic step." },
+    { "name": "delete_storefront_lead", "description": "Delete a Storefront inquiry/cart lead." },
+    { "name": "generate_product_barcode", "description": "Generate and save an internal GS1 prefix-200 EAN-13 barcode for an unbarcoded product." },
+    { "name": "create_live_receipt_link", "description": "Create a privacy-safe live digital receipt & shipment tracking link (/r/:token)." },
+    { "name": "revoke_live_receipt_link", "description": "Revoke a live digital receipt link." },
+    { "name": "get_customer_ledger", "description": "Retrieve customer credit ledger (veresiye/cari), open balance, unpaid orders, and payment history." },
+    { "name": "list_customer_payments", "description": "List balance payments collected from a customer." },
+    { "name": "record_customer_payment", "description": "Record a customer balance collection / installment payment." },
+    { "name": "delete_customer_payment", "description": "Delete a customer payment entry." },
+    { "name": "list_expenses", "description": "List business operating expenses with converted total." },
+    { "name": "add_expense", "description": "Record an operating expense to compute true Net Cash Profit." },
+    { "name": "delete_expense", "description": "Delete an operating expense." },
+    { "name": "list_purchase_orders", "description": "List supplier Purchase Orders." },
+    { "name": "create_purchase_order", "description": "Create a supplier Purchase Order." },
+    { "name": "generate_low_stock_purchase_order", "description": "Auto-generate a draft Purchase Order from all low-stock items." },
+    { "name": "update_purchase_order", "description": "Update a Purchase Order status and auto-receive items into inventory." },
+    { "name": "delete_purchase_order", "description": "Delete a supplier Purchase Order record." },
+    { "name": "get_inventory_velocity_report", "description": "Calculate 30-day sales velocity, depleting-soon forecast, and dead-stock locked capital." }
   ],
   "prompts": [
     {
       "name": "daily_store_briefing",
-      "description": "Retrieve today revenue, total orders, and critical low stock warnings from Chirak store.",
-      "text": "Provide a concise daily store briefing for Chirak. Query today sales report and check if any products are at or below minimum stock threshold."
+      "description": "Retrieve today's revenue, net profit, total orders, low-stock alerts, and new online storefront leads.",
+      "text": "Provide a concise daily store briefing for Chirak. Query today's sales report (revenue, net profit, orders, top products, critical stock warnings, and new storefront leads)."
+    },
+    {
+      "name": "storefront_leads_triage",
+      "description": "Review new incoming Storefront 2.0 single & multi-item cart inquiries and prepare them for order conversion.",
+      "text": "Check our Chirak Storefront status and list all 'new' storefront leads (including multi-item cart requests). Summarize customer contact info, requested items, and ask which leads I want to convert into sales."
+    },
+    {
+      "name": "inventory_restock_audit",
+      "description": "Inspect critical low-stock and out-of-stock products with cost valuation for supplier restocking.",
+      "text": "Fetch all low-stock products from Chirak inventory, list current stock vs minimumStock and costPrice, and calculate the estimated budget needed to restock each item above threshold."
     }
   ]
 }
